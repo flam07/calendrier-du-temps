@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.calendrierdutemps.app" version="1.0.1" android-versionCode="1001"
+        xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>Calendrier du temps</name>
+    <description>Grille hebdomadaire du temps d'un enfant.</description>
+    <author>David</author>
+    <content src="index.html" />
+
+    <preference name="android-minSdkVersion" value="24" />
+    <preference name="android-targetSdkVersion" value="35" />
+    <preference name="android-compileSdkVersion" value="35" />
+    <preference name="AndroidXEnabled" value="true" />
+    <preference name="Orientation" value="default" />
+
+    <!-- Icône « grille » : classique (src) et adaptative Android 8+ (foreground / background).
+         Sources SVG dans res/icone/ -->
+    <platform name="android">
+        <icon density="mdpi"    src="res/icone/android/icone-mdpi.png"    foreground="res/icone/android/avant-plan-mdpi.png"    background="res/icone/android/arriere-plan-mdpi.png" />
+        <icon density="hdpi"    src="res/icone/android/icone-hdpi.png"    foreground="res/icone/android/avant-plan-hdpi.png"    background="res/icone/android/arriere-plan-hdpi.png" />
+        <icon density="xhdpi"   src="res/icone/android/icone-xhdpi.png"   foreground="res/icone/android/avant-plan-xhdpi.png"   background="res/icone/android/arriere-plan-xhdpi.png" />
+        <icon density="xxhdpi"  src="res/icone/android/icone-xxhdpi.png"  foreground="res/icone/android/avant-plan-xxhdpi.png"  background="res/icone/android/arriere-plan-xxhdpi.png" />
+        <icon density="xxxhdpi" src="res/icone/android/icone-xxxhdpi.png" foreground="res/icone/android/avant-plan-xxxhdpi.png" background="res/icone/android/arriere-plan-xxxhdpi.png" />
+    </platform>
+</widget>

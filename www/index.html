@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="format-detection" content="telephone=no">
+    <title>Calendrier du temps</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Écran 1 : liste des tableaux -->
+<section id="ecran-liste" class="ecran actif">
+    <header class="barre">
+        <h1>Calendrier du temps</h1>
+        <span class="indicateur" aria-live="polite"></span>
+    </header>
+    <div class="contenu">
+        <div class="alerte" id="alerte" hidden></div>
+        <div class="actions-liste">
+            <button class="bouton principal" id="btn-nouveau">+ Nouveau tableau</button>
+            <button class="bouton" id="btn-comparer">Comparer</button>
+        </div>
+        <div class="actions-liste actions-echange">
+            <button class="bouton" id="btn-exporter">Exporter</button>
+            <button class="bouton" id="btn-importer">Importer</button>
+            <input type="file" id="champ-import" hidden>
+        </div>
+        <div id="liste-tableaux"></div>
+    </div>
+</section>
+
+<!-- Écran 2 : nouveau tableau -->
+<section id="ecran-nouveau" class="ecran">
+    <header class="barre">
+        <button class="bouton-icone" id="btn-nouveau-retour" aria-label="Retour">←</button>
+        <h1>Nouveau tableau</h1>
+    </header>
+    <form class="contenu formulaire" id="form-nouveau" autocomplete="off">
+        <label for="champ-enfant">Prénom de l'enfant</label>
+        <input type="text" id="champ-enfant" maxlength="60">
+        <div class="suggestions" id="suggestions-enfant"></div>
+
+        <label for="champ-nom">Nom du tableau</label>
+        <input type="text" id="champ-nom" maxlength="80">
+
+        <fieldset>
+            <legend>Point de départ</legend>
+            <label class="choix"><input type="radio" name="depart" value="vide" checked> Grille vide</label>
+            <label class="choix" id="choix-copie"><input type="radio" name="depart" value="copie"> Copier un tableau</label>
+            <select id="champ-source" disabled></select>
+        </fieldset>
+
+        <div class="actions">
+            <button type="button" class="bouton" id="btn-nouveau-annuler">Annuler</button>
+            <button type="submit" class="bouton principal" id="btn-creer" disabled>Créer</button>
+        </div>
+    </form>
+</section>
+
+<!-- Écran 3 : grille -->
+<section id="ecran-grille" class="ecran">
+    <header class="barre" id="barre-grille">
+        <button class="bouton-icone" id="btn-grille-retour" aria-label="Retour">←</button>
+        <h1><span id="grille-titre"></span> <small id="grille-enfant"></small></h1>
+        <span class="indicateur" aria-live="polite"></span>
+        <button class="bouton-icone" id="btn-grille-menu" aria-label="Menu">⋮</button>
+    </header>
+    <div class="grille-page">
+        <div class="grille-defilement">
+            <div class="objectifs" id="objectifs">
+                <div class="objectifs-titre">🎯 Objectifs de la semaine</div>
+                <button type="button" class="objectifs-vide" id="objectifs-vide">Touchez pour écrire vos objectifs de la semaine</button>
+                <div class="objectifs-lignes" id="objectifs-lignes" hidden>
+                    <input type="text" class="objectif" maxlength="120" placeholder="Objectif 1" enterkeyhint="next">
+                    <input type="text" class="objectif" maxlength="120" placeholder="Objectif 2" enterkeyhint="next">
+                    <input type="text" class="objectif" maxlength="120" placeholder="Objectif 3" enterkeyhint="done">
+                </div>
+            </div>
+            <div class="grille" id="grille"></div>
+        </div>
+        <aside class="palette" id="palette" aria-label="Palette"></aside>
+    </div>
+</section>
+
+<!-- Écran 4 : plages efficaces -->
+<section id="ecran-plages" class="ecran">
+    <header class="barre">
+        <button class="bouton-icone" id="btn-plages-retour" aria-label="Retour">←</button>
+        <h1>Plages efficaces</h1>
+        <span class="indicateur" aria-live="polite"></span>
+    </header>
+    <div class="contenu">
+        <p class="aide">Les cases libres situées dans ces plages s'affichent en zone travail.</p>
+        <div id="liste-plages"></div>
+        <div class="actions actions-plages">
+            <button type="button" class="bouton" id="btn-plages-defaut">Utiliser par défaut pour les nouveaux tableaux</button>
+            <button type="button" class="bouton principal" id="btn-plages-enregistrer">Enregistrer</button>
+        </div>
+    </div>
+</section>
+
+<!-- Écran 5 : bilan -->
+<section id="ecran-bilan" class="ecran">
+    <header class="barre">
+        <button class="bouton-icone" id="btn-bilan-retour" aria-label="Retour">←</button>
+        <h1>Bilan <small id="bilan-sous-titre"></small></h1>
+    </header>
+    <div class="contenu" id="bilan-contenu"></div>
+</section>
+
+<!-- Écran 6 : comparaison -->
+<section id="ecran-comparer" class="ecran">
+    <header class="barre">
+        <button class="bouton-icone" id="btn-comparer-retour" aria-label="Retour">←</button>
+        <h1>Comparer deux tableaux</h1>
+    </header>
+    <div class="contenu formulaire">
+        <label for="comparer-a">Tableau A</label>
+        <select id="comparer-a"></select>
+        <label for="comparer-b">Tableau B</label>
+        <select id="comparer-b"></select>
+        <p class="erreur-plage" id="comparer-erreur" hidden></p>
+        <div id="comparer-resultat"></div>
+    </div>
+</section>
+
+<div class="toast" id="toast" hidden></div>
+
+<!-- Fenêtre de dialogue (confirmation, renommage) -->
+<div class="voile" id="dialogue" hidden>
+    <div class="dialogue" role="dialog" aria-modal="true" aria-labelledby="dialogue-titre">
+        <h2 id="dialogue-titre"></h2>
+        <p id="dialogue-message"></p>
+        <div id="dialogue-champs"></div>
+        <div class="actions" id="dialogue-boutons"></div>
+    </div>
+</div>
+
+<script src="cordova.js"></script>
+<script src="js/model.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/grid.js"></script>
+<script src="js/io.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
