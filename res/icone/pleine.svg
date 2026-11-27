@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 108 108">
+  <!-- Icône pleine (sans coins transparents) : appli web « maskable » et écran d'accueil Apple -->
+  <rect width="108" height="108" fill="#1F2A44"/>
+  <svg x="25" y="25" width="58" height="58" viewBox="17 17 66 66">
+    <clipPath id="case"><rect x="40" y="40" width="20" height="20" rx="5"/></clipPath>
+    <rect x="17" y="17" width="20" height="20" rx="5" fill="#4A7BD0"/>
+    <rect x="40" y="17" width="20" height="20" rx="5" fill="#4A7BD0"/>
+    <rect x="63" y="17" width="20" height="20" rx="5" fill="#8FD19E"/>
+    <rect x="17" y="40" width="20" height="20" rx="5" fill="#F08A3C"/>
+    <rect x="40" y="40" width="20" height="20" rx="5" fill="#FDE3CF"/>
+    <g clip-path="url(#case)" stroke="#F08A3C" stroke-width="1.6">
+      <line x1="22" y1="62" x2="44" y2="38"/><line x1="27" y1="62" x2="49" y2="38"/>
+      <line x1="32" y1="62" x2="54" y2="38"/><line x1="37" y1="62" x2="59" y2="38"/>
+      <line x1="42" y1="62" x2="64" y2="38"/><line x1="47" y1="62" x2="69" y2="38"/>
+      <line x1="52" y1="62" x2="74" y2="38"/>
+    </g>
+    <rect x="63" y="40" width="20" height="20" rx="5" fill="#EC7FB6"/>
+    <rect x="17" y="63" width="20" height="20" rx="5" fill="#F5CF3B"/>
+    <rect x="40" y="63" width="20" height="20" rx="5" fill="#34495E" stroke="#5B6B85" stroke-width="1.5"/>
+    <rect x="63" y="63" width="20" height="20" rx="5" fill="#8E5CC4"/>
+  </svg>
+</svg>

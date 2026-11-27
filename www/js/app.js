@@ -872,7 +872,18 @@
         }, false);
     }
 
+    // Version en ligne seulement : service worker pour l'appli web installable (pas dans l'APK ni en file://)
+    function enregistrerServiceWorker() {
+        if (window.cordova || !('serviceWorker' in navigator)) return;
+        var local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        if (location.protocol !== 'https:' && !local) return;
+        navigator.serviceWorker.register('sw.js').catch(function (err) {
+            console.warn('Service worker non enregistré :', err);
+        });
+    }
+
     function demarrer() {
+        enregistrerServiceWorker();
         brancherEvenements();
         Stockage.charger().then(function (brut) {
             if (brut === null) {
