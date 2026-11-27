@@ -13,6 +13,7 @@ Application personnelle pour remplir, pour un enfant, une grille hebdomadaire (l
 - HTML, CSS et JavaScript vanilla (scripts classiques, sans framework ni bundler)
 - Android : Apache Cordova (cordova-android 14), données dans IndexedDB
 - PC : ouvrir `www/index.html` dans un navigateur, données dans `localStorage`
+- En ligne : [flam07.github.io/calendrier-du-temps](https://flam07.github.io/calendrier-du-temps/) (version navigateur, publiée automatiquement depuis `www/`)
 
 ## Utilisation
 
